@@ -1,0 +1,176 @@
+/* =========================================================================
+   K&D MOMENTS — ROYAL IVORY: ACADEMIC EDITION
+   Global Design Tokens, Resets & Typography Utilities
+   ========================================================================= */
+
+:root {
+  /* Royal Ivory Palette */
+  --bg-ivory: #faf9f6;
+  --bg-white: #ffffff;
+  --bg-soft-ivory: #f5f0e8;
+  --gold-champagne: #d8c39a;
+  --gold-metallic: #c6a96b;
+  --gold-deep: #9e8145;
+  --gold-soft: #e9dcc1;
+  --text-primary: #292929;
+  --text-secondary: #77736c;
+  --text-muted: #8f8a81;
+  --border-gold: #e9e1d3;
+  --border-gold-strong: rgba(198, 169, 107, 0.55);
+
+  /* Typography */
+  --font-display: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans-alt: 'Poppins', 'Inter', sans-serif;
+
+  /* Elevation */
+  --shadow-soft: 0 10px 40px rgba(41, 41, 41, 0.05);
+  --shadow-card: 0 24px 80px rgba(92, 74, 38, 0.09), 0 4px 18px rgba(41, 41, 41, 0.04);
+  --shadow-gold-glow: 0 12px 32px rgba(198, 169, 107, 0.24);
+
+  /* Motion */
+  --ease-royal: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-ivory);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+  position: relative;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+p {
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+a {
+  font-family: inherit;
+}
+
+/* Keyboard Focus Visibility */
+:focus-visible {
+  outline: 2px solid var(--gold-metallic);
+  outline-offset: 3px;
+}
+
+/* Decorative Gold Dividers */
+.gold-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 280px;
+  margin: 1.5rem auto;
+}
+
+.gold-divider--wide {
+  max-width: 360px;
+}
+
+.gold-divider__line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--gold-champagne) 45%,
+    var(--gold-metallic)
+  );
+}
+
+.gold-divider__line:last-child {
+  background: linear-gradient(
+    90deg,
+    var(--gold-metallic),
+    var(--gold-champagne) 55%,
+    transparent
+  );
+}
+
+.gold-divider__diamond {
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  border: 1px solid var(--gold-metallic);
+  background: linear-gradient(135deg, var(--gold-soft), var(--gold-champagne));
+  flex-shrink: 0;
+}
+
+.gold-divider__dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold-champagne);
+  flex-shrink: 0;
+}
+
+/* Subtle App Transition Wrapper */
+.app-shell {
+  min-height: 100vh;
+  position: relative;
+  background-color: var(--bg-ivory);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
