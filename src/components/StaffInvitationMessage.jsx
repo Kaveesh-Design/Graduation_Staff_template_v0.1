@@ -8,7 +8,7 @@ export default function StaffInvitationMessage({
   displayDate,
 }) {
   return (
-    <section className="inv-section" aria-labelledby="invitation-heading">
+    <section className="glass-card" aria-labelledby="invitation-heading">
       <div className="inv-message">
         <h2 id="invitation-heading" className="inv-message__title">
           {title}

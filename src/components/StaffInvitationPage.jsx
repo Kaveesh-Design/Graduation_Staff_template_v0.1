@@ -7,8 +7,7 @@ import StaffDressCode from './StaffDressCode.jsx';
 import SpecialInstructions from './SpecialInstructions.jsx';
 import Countdown from './Countdown.jsx';
 import EventProgramme from './EventProgramme.jsx';
-import VenueNavigation from './VenueNavigation.jsx';
-import ShareInvitation from './ShareInvitation.jsx';
+import MusicToggleButton from './BackgroundMusic.jsx';
 
 function CornerOrnament({ className }) {
   return (
@@ -38,10 +37,15 @@ function GoldDivider({ wide = false }) {
   );
 }
 
-export default function StaffInvitationPage({ data, onBackToFront }) {
+export default function StaffInvitationPage({
+  data,
+  onBackToFront,
+  isMusicPlaying,
+  onToggleMusic,
+}) {
   return (
     <div className="invitation-page">
-      {/* Subtle Generated Royal Ivory Background */}
+      {/* Continuous Generated Royal Ivory Background */}
       {data.assets?.insideBackground && (
         <div
           className="invitation-page__bg"
@@ -50,30 +54,24 @@ export default function StaffInvitationPage({ data, onBackToFront }) {
         />
       )}
       <div className="invitation-page__bg-veil" aria-hidden="true" />
+      <div className="invitation-page__outer-frame" aria-hidden="true" />
 
       {/* Top Navigation Utility Bar */}
-      <nav className="invitation-topbar" aria-label="Invitation navigation">
-        <button
-          type="button"
-          className="invitation-topbar__back"
-          onClick={onBackToFront}
-        >
-          <ArrowLeft size={14} strokeWidth={1.6} aria-hidden="true" />
-          <span>Cover</span>
-        </button>
+      <nav className="invitation-topbar" aria-label="Invitation utility bar">
         <span className="invitation-topbar__badge">Royal Ivory · Academic Edition</span>
+        <MusicToggleButton isPlaying={isMusicPlaying} onToggle={onToggleMusic} />
       </nav>
 
-      {/* Main Formal Printed Invitation Card */}
-      <main className="invitation-card">
-        <div className="invitation-card__inner-frame" aria-hidden="true" />
-        <CornerOrnament className="corner-ornament--tl" />
-        <CornerOrnament className="corner-ornament--tr" />
-        <CornerOrnament className="corner-ornament--bl" />
-        <CornerOrnament className="corner-ornament--br" />
+      {/* Modular Translucent Cards — each section blends cleanly with the background */}
+      <main className="invitation-stack">
+        {/* 1. University Logo & Header Card */}
+        <header className="glass-card glass-card--hero uni-header">
+          <div className="glass-card__inner-frame" aria-hidden="true" />
+          <CornerOrnament className="corner-ornament--tl" />
+          <CornerOrnament className="corner-ornament--tr" />
+          <CornerOrnament className="corner-ornament--bl" />
+          <CornerOrnament className="corner-ornament--br" />
 
-        {/* University Logo & Header */}
-        <header className="uni-header">
           <UniversityLogo
             logoUrl={data.universityLogo}
             universityName={data.universityName}
@@ -83,7 +81,7 @@ export default function StaffInvitationPage({ data, onBackToFront }) {
           <GoldDivider wide />
         </header>
 
-        {/* Common Staff Invitation Message */}
+        {/* 2. Common Staff Invitation Message Card */}
         <StaffInvitationMessage
           title={data.invitationTitle}
           subtitle={data.invitationSubtitle}
@@ -91,7 +89,7 @@ export default function StaffInvitationPage({ data, onBackToFront }) {
           displayDate={data.displayDate}
         />
 
-        {/* Convocation Information Section */}
+        {/* 3. Convocation Information — Individual Translucent Cards */}
         <ConvocationDetails
           reportingTime={data.reportingTime}
           ceremonyTime={data.ceremonyTime}
@@ -100,51 +98,53 @@ export default function StaffInvitationPage({ data, onBackToFront }) {
           venue={data.venue}
         />
 
-        {/* Event Countdown */}
+        {/* 4. Event Countdown Card */}
         <Countdown graduationDate={data.graduationDate} />
 
-        {/* Academic Dress Code */}
+        {/* 5. Academic Dress Code Card */}
         <StaffDressCode dressCode={data.dressCode} />
 
-        {/* Special Staff Instructions */}
+        {/* 6. Special Staff Instructions Card */}
         <SpecialInstructions instructions={data.specialInstructions} />
 
-        {/* Expandable Order of Proceedings */}
+        {/* 7. Expandable Order of Proceedings Card */}
         <EventProgramme programme={data.eventProgramme} />
 
-        {/* Venue Navigation & Share Invitation */}
-        <section className="inv-section" aria-label="Venue location and sharing options">
-          <div className="inv-section-header">
-            <p className="inv-section-eyebrow">Directions &amp; Sharing</p>
-            <h3 className="inv-section-title">Location &amp; Share</h3>
-          </div>
+        {/* 8. Closing Appreciation Card */}
+        <section className="glass-card closing-section" aria-label="Closing appreciation message">
+          <div className="glass-card__inner-frame" aria-hidden="true" />
+          <CornerOrnament className="corner-ornament--tl" />
+          <CornerOrnament className="corner-ornament--tr" />
+          <CornerOrnament className="corner-ornament--bl" />
+          <CornerOrnament className="corner-ornament--br" />
 
-          <div className="actions-row" style={{ marginBottom: '1.35rem' }}>
-            <VenueNavigation mapUrl={data.mapUrl} />
-          </div>
-
-          <ShareInvitation share={data.share} />
-        </section>
-
-        {/* Closing Section */}
-        <section className="inv-section" aria-label="Closing appreciation message">
-          <div className="closing-section">
-            <p className="closing-section__headline">
-              {data.closingMessage.headline}
-            </p>
-            <p className="closing-section__supporting">
-              {data.closingMessage.supportingText}
-            </p>
-            <p className="closing-section__salutation">
-              {data.closingMessage.salutation}
-            </p>
-            <p className="closing-section__committee">
-              {data.closingMessage.committee}
-            </p>
-            <GoldDivider wide />
-          </div>
+          <p className="closing-section__headline">
+            {data.closingMessage.headline}
+          </p>
+          <p className="closing-section__supporting">
+            {data.closingMessage.supportingText}
+          </p>
+          <p className="closing-section__salutation">
+            {data.closingMessage.salutation}
+          </p>
+          <p className="closing-section__committee">
+            {data.closingMessage.committee}
+          </p>
+          <GoldDivider wide />
         </section>
       </main>
+
+      {/* Back to Cover / Opening Button */}
+      <div className="invitation-bottom-action">
+        <button
+          type="button"
+          className="back-to-cover-btn"
+          onClick={onBackToFront}
+        >
+          <ArrowLeft size={15} strokeWidth={1.6} aria-hidden="true" />
+          <span>Back to Cover</span>
+        </button>
+      </div>
 
       {/* K&D Moments Brand Footer */}
       <footer className="studio-footer">

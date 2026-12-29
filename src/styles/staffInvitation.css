@@ -1,24 +1,26 @@
 /* =========================================================================
    K&D MOMENTS — ROYAL IVORY: ACADEMIC EDITION
-   Inside Page — Formal University Staff Convocation Invitation Card
+   Inside Page — Separate Translucent Cards Blended with Luxury Background
    ========================================================================= */
 
 .invitation-page {
   position: relative;
   min-height: 100vh;
+  min-height: 100dvh;
   background-color: var(--bg-ivory);
-  padding: clamp(1.5rem, 4vw, 3.5rem) clamp(0.85rem, 3vw, 2rem) clamp(2.5rem, 5vw, 4.5rem);
+  padding: clamp(1.25rem, 3.5vw, 2.5rem) clamp(0.85rem, 3vw, 2rem) clamp(2.5rem, 5vw, 4rem);
   overflow-x: hidden;
 }
 
-/* Subtle Textured Ivory & Gold Background Image */
+/* Continuous Luxury Graduation Background Layer */
 .invitation-page__bg {
   position: fixed;
   inset: 0;
+  background-color: var(--bg-ivory);
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  opacity: 0.65;
+  opacity: 0.82;
   z-index: 0;
   pointer-events: none;
 }
@@ -27,36 +29,52 @@
   position: fixed;
   inset: 0;
   background: radial-gradient(
-    ellipse 75% 80% at 50% 45%,
-    rgba(250, 249, 246, 0.35) 0%,
-    rgba(245, 240, 232, 0.65) 100%
+    ellipse 78% 82% at 50% 42%,
+    rgba(250, 249, 246, 0.42) 0%,
+    rgba(245, 240, 232, 0.56) 100%
   );
   z-index: 0;
   pointer-events: none;
 }
 
+/* Subtle Outer Page Frame */
+.invitation-page__outer-frame {
+  position: fixed;
+  inset: clamp(8px, 1.5vw, 18px);
+  border: 1px solid rgba(198, 169, 107, 0.25);
+  pointer-events: none;
+  z-index: 1;
+}
+
 /* Top Utility Bar */
 .invitation-topbar {
   position: relative;
-  z-index: 5;
-  max-width: 900px;
-  margin: 0 auto 1.25rem;
+  z-index: 6;
+  max-width: 860px;
+  margin: 0 auto 1.35rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  animation: royalFadeIn 0.8s var(--ease-royal) both;
+  gap: 0.75rem;
+  animation: royalFadeIn 0.7s var(--ease-royal) both;
+}
+
+.invitation-topbar__left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
 }
 
 .invitation-topbar__back {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--border-gold);
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(198, 169, 107, 0.45);
   border-radius: 999px;
-  padding: 0.48rem 1rem;
+  padding: 0.46rem 1rem;
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.14em;
@@ -69,93 +87,101 @@
 .invitation-topbar__back:hover {
   color: var(--text-primary);
   border-color: var(--gold-metallic);
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.94);
 }
 
 .invitation-topbar__badge {
   font-family: var(--font-display);
-  font-size: 0.7rem;
-  letter-spacing: 0.24em;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--gold-deep);
 }
 
-/* Main Printed Academic Card */
-.invitation-card {
+/* Modular Card Stack Container (replaces single big white form card) */
+.invitation-stack {
   position: relative;
   z-index: 4;
-  max-width: 900px;
+  max-width: 860px;
   margin: 0 auto;
-  background: var(--bg-white);
-  border: 1px solid var(--border-gold);
-  box-shadow: var(--shadow-card);
-  padding: clamp(2.4rem, 5.5vw, 4.75rem) clamp(1.35rem, 5vw, 4.25rem);
-  animation: cardEntrance 0.95s var(--ease-royal) both;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.25rem, 2.8vw, 1.85rem);
 }
 
-/* Double Hairline Inner Border */
-.invitation-card__inner-frame {
+/* Individual Translucent Glass-Ivory Card */
+.glass-card {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.74) 0%,
+    rgba(250, 249, 246, 0.62) 55%,
+    rgba(245, 240, 232, 0.68) 100%
+  );
+  backdrop-filter: blur(13px);
+  -webkit-backdrop-filter: blur(13px);
+  border: 1px solid rgba(198, 169, 107, 0.44);
+  border-radius: 6px;
+  box-shadow:
+    0 14px 40px rgba(92, 74, 38, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  padding: clamp(1.65rem, 4vw, 2.8rem) clamp(1.2rem, 3.8vw, 2.85rem);
+  animation: cardEntrance 0.85s var(--ease-royal) both;
+}
+
+.glass-card--hero {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.8) 0%,
+    rgba(250, 249, 246, 0.68) 100%
+  );
+  padding: clamp(2.1rem, 4.5vw, 3.25rem) clamp(1.2rem, 3.8vw, 2.85rem);
+}
+
+/* Delicate Inner Border on Accent Cards */
+.glass-card__inner-frame {
   position: absolute;
-  inset: clamp(10px, 1.8vw, 18px);
-  border: 1px solid rgba(216, 195, 154, 0.58);
+  inset: 10px;
+  border: 1px solid rgba(216, 195, 154, 0.36);
+  border-radius: 3px;
   pointer-events: none;
-}
-
-.invitation-card__inner-frame::before {
-  content: '';
-  position: absolute;
-  inset: 5px;
-  border: 1px solid rgba(233, 225, 211, 0.78);
 }
 
 /* Delicate Ornamental Gold Corners */
 .corner-ornament {
   position: absolute;
-  width: 34px;
-  height: 34px;
+  width: 26px;
+  height: 26px;
   pointer-events: none;
   z-index: 2;
   color: var(--gold-metallic);
+  opacity: 0.85;
 }
 
-.corner-ornament--tl { top: 14px; left: 14px; }
-.corner-ornament--tr { top: 14px; right: 14px; transform: scaleX(-1); }
-.corner-ornament--bl { bottom: 14px; left: 14px; transform: scaleY(-1); }
-.corner-ornament--br { bottom: 14px; right: 14px; transform: scale(-1, -1); }
+.corner-ornament--tl { top: 8px; left: 8px; }
+.corner-ornament--tr { top: 8px; right: 8px; transform: scaleX(-1); }
+.corner-ornament--bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+.corner-ornament--br { bottom: 8px; right: 8px; transform: scale(-1, -1); }
 
-/* Section Base Spacing */
-.inv-section {
-  position: relative;
-  z-index: 3;
-  margin-top: clamp(2.5rem, 5vw, 3.75rem);
-  padding-top: clamp(2.2rem, 4.5vw, 3.2rem);
-  border-top: 1px solid rgba(233, 225, 211, 0.9);
-}
-
-.inv-section:first-of-type {
-  margin-top: 0;
-  padding-top: 0;
-  border-top: none;
-}
-
+/* Section Header inside Cards */
 .inv-section-header {
   text-align: center;
-  margin-bottom: clamp(1.4rem, 3vw, 2.2rem);
+  margin-bottom: clamp(1.25rem, 2.6vw, 1.85rem);
 }
 
 .inv-section-eyebrow {
   font-family: var(--font-sans);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 500;
   letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--gold-deep);
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.4rem;
 }
 
 .inv-section-title {
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 2.6vw, 1.7rem);
+  font-size: clamp(1.2rem, 2.5vw, 1.62rem);
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -164,57 +190,56 @@
 
 .inv-section-subtitle {
   font-family: var(--font-serif);
-  font-size: clamp(1rem, 1.8vw, 1.15rem);
+  font-size: clamp(1rem, 1.75vw, 1.14rem);
   color: var(--text-secondary);
-  max-width: 600px;
-  margin: 0.65rem auto 0;
+  max-width: 580px;
+  margin: 0.55rem auto 0;
   line-height: 1.55;
 }
 
 /* -------------------------------------------------------------------------
-   University Logo & Header
+   University Logo & Header Card
    ------------------------------------------------------------------------- */
 .uni-header {
   position: relative;
   z-index: 3;
   text-align: center;
-  padding-bottom: 0.5rem;
 }
 
 .uni-logo-wrap {
   display: flex;
   justify-content: center;
   align-items: center;
-  margin: 0 auto 1.35rem;
-  min-height: 88px;
+  margin: 0 auto 1.2rem;
+  min-height: 86px;
 }
 
 .uni-logo-img {
-  max-width: 145px;
-  max-height: 112px;
+  max-width: 140px;
+  max-height: 108px;
   width: auto;
   height: auto;
   object-fit: contain;
 }
 
 .uni-logo-placeholder {
-  width: 92px;
-  height: 92px;
+  width: 90px;
+  height: 90px;
   border-radius: 50%;
   border: 1px solid var(--gold-champagne);
-  background: radial-gradient(circle at 30% 25%, #ffffff 0%, var(--bg-soft-ivory) 100%);
+  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.92) 0%, rgba(245, 240, 232, 0.85) 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 3px;
   color: var(--gold-deep);
-  box-shadow: inset 0 0 0 5px #ffffff, inset 0 0 0 6px rgba(216, 195, 154, 0.45);
+  box-shadow: inset 0 0 0 5px rgba(255, 255, 255, 0.78), inset 0 0 0 6px rgba(216, 195, 154, 0.45);
 }
 
 .uni-logo-placeholder__text {
   font-family: var(--font-display);
-  font-size: 0.54rem;
+  font-size: 0.52rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--text-secondary);
@@ -227,25 +252,25 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-primary);
-  margin-bottom: 0.55rem;
+  margin-bottom: 0.65rem;
 }
 
 .uni-header__doc-label {
   display: inline-block;
   font-family: var(--font-sans);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 500;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--gold-deep);
-  background: var(--bg-ivory);
-  border: 1px solid var(--border-gold);
-  padding: 0.38rem 1.25rem;
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(216, 195, 154, 0.75);
+  padding: 0.36rem 1.2rem;
   border-radius: 999px;
 }
 
 /* -------------------------------------------------------------------------
-   Common Invitation Message
+   Common Invitation Message Card
    ------------------------------------------------------------------------- */
 .inv-message {
   text-align: center;
@@ -255,31 +280,31 @@
 
 .inv-message__title {
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 4vw, 2.65rem);
+  font-size: clamp(1.7rem, 3.8vw, 2.5rem);
   font-weight: 500;
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--text-primary);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.45rem;
 }
 
 .inv-message__subtitle {
   font-family: var(--font-serif);
-  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  font-size: clamp(1rem, 2vw, 1.24rem);
   font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--gold-deep);
-  margin-bottom: 1.85rem;
+  margin-bottom: 1.55rem;
 }
 
 .inv-message__body {
   display: flex;
   flex-direction: column;
-  gap: 1.1rem;
+  gap: 1.05rem;
   font-family: var(--font-serif);
-  font-size: clamp(1.12rem, 1.85vw, 1.28rem);
-  line-height: 1.72;
+  font-size: clamp(1.1rem, 1.8vw, 1.26rem);
+  line-height: 1.7;
   color: var(--text-primary);
 }
 
@@ -288,25 +313,26 @@
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
-  margin-top: 2rem;
-  padding: 0.65rem 1.55rem;
-  background: var(--bg-ivory);
-  border: 1px solid var(--gold-champagne);
+  margin-top: 1.75rem;
+  padding: 0.62rem 1.5rem;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(198, 169, 107, 0.6);
+  border-radius: 999px;
   color: var(--text-primary);
   font-family: var(--font-sans);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
 /* -------------------------------------------------------------------------
-   Convocation Details Grid (2 cols desktop, 1 col mobile)
+   Convocation Details — Separate Translucent Mini-Cards
    ------------------------------------------------------------------------- */
 .details-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.1rem;
+  gap: 1rem;
 }
 
 .detail-card {
@@ -314,15 +340,23 @@
   align-items: flex-start;
   gap: 1rem;
   padding: 1.35rem 1.4rem;
-  background: linear-gradient(180deg, #faf9f6 0%, #f7f3ec 100%);
-  border: 1px solid var(--border-gold);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(248, 244, 236, 0.6) 100%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(198, 169, 107, 0.44);
+  border-radius: 6px;
+  box-shadow: 0 10px 28px rgba(92, 74, 38, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.7);
   transition: transform 0.3s var(--ease-royal), border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .detail-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--gold-champagne);
-  box-shadow: 0 10px 24px rgba(158, 129, 69, 0.08);
+  transform: translateY(-3px);
+  border-color: var(--gold-metallic);
+  box-shadow: 0 14px 34px rgba(158, 129, 69, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 .detail-card--wide {
@@ -334,7 +368,7 @@
   height: 44px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.88);
   border: 1px solid var(--gold-champagne);
   display: flex;
   align-items: center;
@@ -345,12 +379,12 @@
 .detail-card__meta {
   display: flex;
   flex-direction: column;
-  gap: 0.28rem;
+  gap: 0.25rem;
   min-width: 0;
 }
 
 .detail-card__num {
-  font-size: 0.65rem;
+  font-size: 0.64rem;
   font-weight: 500;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -374,45 +408,31 @@
 }
 
 /* -------------------------------------------------------------------------
-   Event Countdown
+   Event Countdown Card
    ------------------------------------------------------------------------- */
-.countdown-box {
-  padding: clamp(1.5rem, 3.5vw, 2.25rem) clamp(1rem, 3vw, 2rem);
-  background: linear-gradient(135deg, #faf9f6 0%, #f5f0e8 100%);
-  border: 1px solid var(--gold-champagne);
-  text-align: center;
-  position: relative;
-}
-
-.countdown-box::before {
-  content: '';
-  position: absolute;
-  inset: 6px;
-  border: 1px solid rgba(216, 195, 154, 0.45);
-  pointer-events: none;
-}
-
 .countdown-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(0.5rem, 2vw, 1.1rem);
+  gap: clamp(0.55rem, 1.8vw, 1rem);
   position: relative;
   z-index: 1;
 }
 
 .countdown-unit {
-  background: #ffffff;
-  border: 1px solid var(--border-gold);
-  padding: clamp(0.95rem, 2.4vw, 1.4rem) 0.5rem;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(198, 169, 107, 0.42);
+  border-radius: 5px;
+  padding: clamp(0.95rem, 2.2vw, 1.35rem) 0.5rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.35rem;
+  box-shadow: 0 6px 18px rgba(92, 74, 38, 0.05);
 }
 
 .countdown-unit__value {
   font-family: var(--font-display);
-  font-size: clamp(1.55rem, 3.8vw, 2.5rem);
+  font-size: clamp(1.55rem, 3.8vw, 2.4rem);
   font-weight: 500;
   line-height: 1;
   color: var(--text-primary);
@@ -420,29 +440,28 @@
 }
 
 .countdown-unit__label {
-  font-size: 0.65rem;
+  font-size: 0.64rem;
   font-weight: 500;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--gold-deep);
 }
 
 .countdown-complete {
-  position: relative;
-  z-index: 1;
-  padding: 1rem 0.5rem;
+  text-align: center;
+  padding: 0.75rem 0.5rem;
 }
 
 .countdown-complete__title {
   font-family: var(--font-display);
-  font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+  font-size: clamp(1.15rem, 2.4vw, 1.45rem);
   color: var(--text-primary);
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.4rem;
 }
 
 .countdown-complete__text {
   font-family: var(--font-serif);
-  font-size: 1.1rem;
+  font-size: 1.08rem;
   font-style: italic;
   color: var(--text-secondary);
 }
@@ -453,17 +472,18 @@
 .dress-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 0.9rem;
 }
 
 .dress-card {
   display: flex;
   align-items: flex-start;
   gap: 0.9rem;
-  padding: 1.2rem 1.25rem;
-  background: #ffffff;
-  border: 1px solid var(--border-gold);
-  border-left: 3px solid var(--gold-champagne);
+  padding: 1.15rem 1.2rem;
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(216, 195, 154, 0.6);
+  border-left: 3px solid var(--gold-metallic);
+  border-radius: 4px;
 }
 
 .dress-card__icon {
@@ -471,7 +491,8 @@
   height: 38px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: var(--bg-soft-ivory);
+  background: rgba(245, 240, 232, 0.85);
+  border: 1px solid rgba(216, 195, 154, 0.5);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -483,22 +504,23 @@
   font-size: 0.98rem;
   font-weight: 500;
   color: var(--text-primary);
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.22rem;
 }
 
 .dress-card__detail {
-  font-size: 0.87rem;
+  font-size: 0.86rem;
   color: var(--text-secondary);
   line-height: 1.55;
 }
 
 .dress-note {
-  margin-top: 1.15rem;
-  padding: 0.9rem 1.2rem;
-  background: var(--bg-ivory);
-  border: 1px dashed var(--gold-champagne);
+  margin-top: 1.1rem;
+  padding: 0.85rem 1.1rem;
+  background: rgba(250, 249, 246, 0.72);
+  border: 1px dashed rgba(198, 169, 107, 0.55);
+  border-radius: 4px;
   font-family: var(--font-serif);
-  font-size: 1rem;
+  font-size: 0.98rem;
   font-style: italic;
   text-align: center;
   color: var(--text-secondary);
@@ -512,16 +534,17 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 0.85rem;
+  gap: 0.75rem;
 }
 
 .instruction-item {
   display: flex;
   align-items: flex-start;
-  gap: 0.9rem;
-  padding: 0.95rem 1.2rem;
-  background: var(--bg-ivory);
-  border: 1px solid var(--border-gold);
+  gap: 0.85rem;
+  padding: 0.92rem 1.15rem;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(216, 195, 154, 0.52);
+  border-radius: 4px;
 }
 
 .instruction-item__icon {
@@ -531,9 +554,9 @@
 }
 
 .instruction-item__text {
-  font-size: 0.93rem;
+  font-size: 0.92rem;
   color: var(--text-primary);
-  line-height: 1.6;
+  line-height: 1.58;
 }
 
 /* -------------------------------------------------------------------------
@@ -545,16 +568,18 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1.15rem 1.45rem;
-  background: linear-gradient(180deg, #faf9f6 0%, #f5f0e8 100%);
-  border: 1px solid var(--gold-champagne);
+  padding: 1.05rem 1.35rem;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(198, 169, 107, 0.55);
+  border-radius: 4px;
   color: var(--text-primary);
   cursor: pointer;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
 }
 
 .programme-toggle:hover {
   border-color: var(--gold-metallic);
+  background: rgba(255, 255, 255, 0.94);
   box-shadow: 0 8px 22px rgba(158, 129, 69, 0.1);
 }
 
@@ -566,9 +591,9 @@
 
 .programme-toggle__title {
   font-family: var(--font-display);
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 500;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
@@ -594,18 +619,19 @@
 }
 
 .programme-timeline {
-  padding: 1.5rem 1.35rem 0.5rem;
-  border: 1px solid var(--border-gold);
-  border-top: none;
-  background: #ffffff;
+  padding: 1.45rem 1.25rem 0.4rem;
+  margin-top: 0.6rem;
+  border: 1px solid rgba(216, 195, 154, 0.5);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.7);
 }
 
 .programme-row {
   position: relative;
   display: grid;
   grid-template-columns: 112px 1fr;
-  gap: 1.2rem;
-  padding-bottom: 1.4rem;
+  gap: 1.15rem;
+  padding-bottom: 1.35rem;
 }
 
 .programme-row:last-child {
@@ -654,107 +680,6 @@
 }
 
 /* -------------------------------------------------------------------------
-   Venue Navigation & Share Buttons
-   ------------------------------------------------------------------------- */
-.actions-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-}
-
-.btn-royal-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.65rem;
-  padding: 0.92rem 1.85rem;
-  background: linear-gradient(180deg, #fffdf9 0%, var(--bg-soft-ivory) 100%);
-  border: 1px solid var(--gold-metallic);
-  color: var(--text-primary);
-  font-size: 0.76rem;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  text-decoration: none;
-  cursor: pointer;
-  box-shadow: 0 6px 20px rgba(158, 129, 69, 0.12);
-  transition: transform 0.3s var(--ease-royal), box-shadow 0.3s ease, border-color 0.3s ease;
-}
-
-.btn-royal-primary:hover {
-  transform: translateY(-2px);
-  border-color: var(--gold-deep);
-  box-shadow: var(--shadow-gold-glow);
-}
-
-.btn-royal-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  padding: 0.92rem 1.65rem;
-  background: #ffffff;
-  border: 1px solid var(--border-gold);
-  color: var(--text-secondary);
-  font-size: 0.76rem;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: transform 0.3s var(--ease-royal), border-color 0.3s ease, color 0.3s ease;
-}
-
-.btn-royal-secondary:hover {
-  transform: translateY(-2px);
-  border-color: var(--gold-metallic);
-  color: var(--text-primary);
-}
-
-.share-panel {
-  text-align: center;
-}
-
-.share-quick-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.6rem;
-  margin-top: 1rem;
-}
-
-.share-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.45rem 0.95rem;
-  border-radius: 999px;
-  border: 1px solid var(--border-gold);
-  background: var(--bg-ivory);
-  color: var(--text-secondary);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-decoration: none;
-  cursor: pointer;
-  transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
-}
-
-.share-chip:hover {
-  border-color: var(--gold-metallic);
-  color: var(--text-primary);
-  background: #ffffff;
-}
-
-.share-toast {
-  margin-top: 0.85rem;
-  font-size: 0.8rem;
-  color: var(--gold-deep);
-  min-height: 1.2rem;
-  font-weight: 500;
-}
-
-/* -------------------------------------------------------------------------
    Closing Section & K&D Moments Footer
    ------------------------------------------------------------------------- */
 .closing-section {
@@ -765,7 +690,7 @@
 
 .closing-section__headline {
   font-family: var(--font-display);
-  font-size: clamp(1.12rem, 2.5vw, 1.5rem);
+  font-size: clamp(1.12rem, 2.5vw, 1.48rem);
   font-weight: 500;
   letter-spacing: 0.14em;
   line-height: 1.45;
@@ -775,15 +700,15 @@
 
 .closing-section__supporting {
   font-family: var(--font-serif);
-  font-size: clamp(1.05rem, 1.9vw, 1.22rem);
+  font-size: clamp(1.04rem, 1.9vw, 1.22rem);
   font-style: italic;
   color: var(--text-secondary);
-  margin-bottom: 1.65rem;
+  margin-bottom: 1.55rem;
 }
 
 .closing-section__salutation {
   font-family: var(--font-serif);
-  font-size: 1.05rem;
+  font-size: 1.04rem;
   color: var(--text-secondary);
   margin-bottom: 0.25rem;
 }
@@ -796,12 +721,50 @@
   color: var(--text-primary);
 }
 
-/* Studio Brand Footer outside the Card */
+/* Bottom Back to Cover Button */
+.invitation-bottom-action {
+  position: relative;
+  z-index: 4;
+  max-width: 860px;
+  margin: 1.75rem auto 0;
+  display: flex;
+  justify-content: center;
+}
+
+.back-to-cover-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.85rem;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--gold-metallic);
+  border-radius: 999px;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(158, 129, 69, 0.12);
+  transition: transform 0.3s var(--ease-royal), border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.back-to-cover-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold-deep);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 12px 30px rgba(198, 169, 107, 0.24);
+}
+
 .studio-footer {
   position: relative;
   z-index: 4;
-  max-width: 900px;
-  margin: 2rem auto 0;
+  max-width: 860px;
+  margin: 1.5rem auto 0;
   text-align: center;
   color: var(--text-muted);
 }
@@ -823,9 +786,17 @@
 }
 
 /* -------------------------------------------------------------------------
-   Responsive Breakpoints
+   Responsive Breakpoints & Mobile Background Framing
    ------------------------------------------------------------------------- */
-@media (max-width: 720px) {
+@media (max-width: 768px) {
+  .invitation-page__bg {
+    background-size: 140% auto;
+    background-position: right bottom;
+    opacity: 0.86;
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.72) 45%, rgba(0, 0, 0, 1) 80%);
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.72) 45%, rgba(0, 0, 0, 1) 80%);
+  }
+
   .details-grid,
   .dress-grid {
     grid-template-columns: 1fr;
@@ -840,13 +811,12 @@
     padding-left: 0.95rem;
   }
 
-  .invitation-card {
-    padding: 2.3rem 1.2rem;
+  .glass-card {
+    padding: 1.5rem 1.15rem;
   }
 
-  .corner-ornament {
-    width: 24px;
-    height: 24px;
+  .glass-card--hero {
+    padding: 1.85rem 1.15rem;
   }
 }
 
@@ -855,17 +825,16 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .actions-row {
-    flex-direction: column;
-    width: 100%;
-  }
-
-  .btn-royal-primary,
-  .btn-royal-secondary {
-    width: 100%;
+  .invitation-topbar {
+    justify-content: flex-end;
   }
 
   .invitation-topbar__badge {
     display: none;
+  }
+
+  .back-to-cover-btn {
+    width: 100%;
+    max-width: 280px;
   }
 }

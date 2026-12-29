@@ -11,56 +11,60 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  overflow: hidden;
+  justify-content: space-between;
+  gap: 0.75rem;
+  overflow-x: hidden;
+  overflow-y: auto;
   background-color: var(--bg-ivory);
-  padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem);
-  transition: opacity 0.9s var(--ease-royal), transform 0.9s var(--ease-royal);
+  padding: clamp(1rem, 2.8vw, 1.9rem) clamp(1rem, 3vw, 2rem) clamp(1rem, 2.5vw, 1.65rem);
+  transition: opacity 0.8s var(--ease-royal), transform 0.8s var(--ease-royal);
 }
 
 .front-page.is-leaving {
   opacity: 0;
-  transform: scale(1.03);
+  transform: scale(1.025);
   pointer-events: none;
 }
 
 /* Generated Luxury Graduation Background Layer */
 .front-page__bg-image {
-  position: absolute;
+  position: fixed;
   inset: 0;
+  background-color: var(--bg-ivory);
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  opacity: 0.72;
-  filter: saturate(0.95) brightness(1.03);
-  animation: royalFadeIn 1.8s var(--ease-royal) both;
+  opacity: 0.84;
+  filter: saturate(0.96) brightness(1.02);
+  animation: royalFadeIn 1.4s var(--ease-royal) both;
   z-index: 0;
+  pointer-events: none;
 }
 
 /* Luminous Ivory Veil so 3D cap & typography stay crisp */
 .front-page__bg-veil {
-  position: absolute;
+  position: fixed;
   inset: 0;
   background:
-    radial-gradient(ellipse 68% 60% at 50% 42%, rgba(250, 249, 246, 0.72) 0%, rgba(250, 249, 246, 0.34) 55%, rgba(245, 240, 232, 0.56) 100%),
-    linear-gradient(180deg, rgba(250, 249, 246, 0.45) 0%, rgba(250, 249, 246, 0.16) 50%, rgba(245, 240, 232, 0.52) 100%);
+    radial-gradient(ellipse 64% 58% at 50% 42%, rgba(250, 249, 246, 0.74) 0%, rgba(250, 249, 246, 0.36) 56%, rgba(245, 240, 232, 0.44) 100%),
+    linear-gradient(180deg, rgba(250, 249, 246, 0.42) 0%, rgba(250, 249, 246, 0.14) 50%, rgba(245, 240, 232, 0.45) 100%);
   z-index: 1;
   pointer-events: none;
 }
 
 /* Champagne Ambient Glow */
 .front-page__ambient {
-  position: absolute;
+  position: fixed;
   top: 38%;
   left: 50%;
-  width: min(760px, 95vw);
-  height: min(760px, 95vw);
+  width: min(720px, 95vw);
+  height: min(720px, 95vw);
   transform: translate(-50%, -50%);
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(216, 195, 154, 0.34) 0%,
-    rgba(233, 220, 193, 0.18) 38%,
+    rgba(216, 195, 154, 0.32) 0%,
+    rgba(233, 220, 193, 0.16) 40%,
     rgba(250, 249, 246, 0) 70%
   );
   filter: blur(18px);
@@ -71,7 +75,7 @@
 
 /* Subtle Light Sweep */
 .front-page__light-sweep {
-  position: absolute;
+  position: fixed;
   inset: 0;
   z-index: 2;
   pointer-events: none;
@@ -88,18 +92,18 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 251, 242, 0.52) 45%,
-    rgba(216, 195, 154, 0.16) 55%,
+    rgba(255, 251, 242, 0.5) 45%,
+    rgba(216, 195, 154, 0.15) 55%,
     transparent 100%
   );
-  animation: goldLightSweep 6.5s var(--ease-smooth) 1.6s infinite;
+  animation: goldLightSweep 6.8s var(--ease-smooth) 1.5s infinite;
 }
 
 /* Fine Outer Diplomatic Frame */
 .front-page__frame {
-  position: absolute;
-  inset: clamp(12px, 2.2vw, 26px);
-  border: 1px solid rgba(198, 169, 107, 0.38);
+  position: fixed;
+  inset: clamp(10px, 1.8vw, 22px);
+  border: 1px solid rgba(198, 169, 107, 0.36);
   pointer-events: none;
   z-index: 3;
 }
@@ -107,43 +111,54 @@
 .front-page__frame::before {
   content: '';
   position: absolute;
-  inset: 6px;
-  border: 1px solid rgba(216, 195, 154, 0.25);
+  inset: 5px;
+  border: 1px solid rgba(216, 195, 154, 0.24);
 }
 
-/* Top Brand Bar */
+/* Top Brand Bar — in normal flow so it never collides */
 .front-page__top-bar {
-  position: absolute;
-  top: clamp(24px, 4vw, 42px);
-  left: clamp(24px, 4vw, 48px);
-  right: clamp(24px, 4vw, 48px);
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.75rem;
   z-index: 10;
-  animation: royalFadeIn 1.4s var(--ease-royal) 0.2s both;
+  padding: 0.35rem 0.5rem 0;
+  animation: royalFadeIn 1.1s var(--ease-royal) 0.15s both;
+  flex-shrink: 0;
 }
 
 .front-page__brand {
   font-family: var(--font-display);
   font-size: 0.76rem;
-  letter-spacing: 0.28em;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.front-page__top-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
 }
 
 .front-page__skip {
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(8px);
-  border: 1px solid rgba(198, 169, 107, 0.42);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(198, 169, 107, 0.45);
   color: var(--text-secondary);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 500;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  padding: 0.5rem 1.05rem;
+  padding: 0.46rem 0.95rem;
   border-radius: 999px;
   cursor: pointer;
+  white-space: nowrap;
   transition: color 0.3s ease, border-color 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
 }
 
@@ -154,9 +169,63 @@
   transform: translateY(-1px);
 }
 
+/* Shared Floating Music Toggle Button */
+.music-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(198, 169, 107, 0.48);
+  color: var(--text-secondary);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.44rem 0.88rem;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.music-toggle:hover,
+.music-toggle.is-playing {
+  color: var(--text-primary);
+  border-color: var(--gold-metallic);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 4px 14px rgba(198, 169, 107, 0.18);
+}
+
+.music-toggle__bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+  margin-left: 1px;
+}
+
+.music-toggle__bars span {
+  display: block;
+  width: 2px;
+  height: 4px;
+  border-radius: 1px;
+  background: var(--gold-deep);
+  animation: soundBarBounce 0.95s ease-in-out infinite;
+}
+
+.music-toggle__bars span:nth-child(2) {
+  animation-delay: 0.22s;
+}
+
+.music-toggle__bars span:nth-child(3) {
+  animation-delay: 0.44s;
+}
+
 /* Golden Floating Dust Particles */
 .golden-particles {
-  position: absolute;
+  position: fixed;
   inset: 0;
   z-index: 2;
   pointer-events: none;
@@ -183,18 +252,19 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  margin-top: clamp(1rem, 3vw, 2rem);
+  margin: auto 0;
+  padding: 0.25rem 0.5rem;
 }
 
-/* 3D Graduation Cap + Laurel Stage */
+/* 3D Graduation Cap + Laurel Stage (sized to keep button comfortably in view) */
 .front-page__visual-stage {
   position: relative;
-  width: min(460px, 86vw);
-  height: clamp(230px, 34vh, 320px);
+  width: min(410px, 82vw);
+  height: clamp(190px, 29vh, 275px);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: clamp(0.5rem, 2vh, 1.25rem);
+  margin-bottom: clamp(0.25rem, 1.4vh, 0.9rem);
 }
 
 .academic-laurel-wrap {
@@ -205,14 +275,14 @@
   justify-content: center;
   pointer-events: none;
   z-index: 1;
-  animation: laurelBloom 2.2s var(--ease-royal) 0.9s both;
+  animation: laurelBloom 1.8s var(--ease-royal) 0.6s both;
 }
 
 .academic-laurel-svg {
-  width: min(370px, 84vw);
+  width: min(330px, 78vw);
   height: auto;
-  filter: drop-shadow(0 6px 18px rgba(198, 169, 107, 0.22));
-  animation: laurelBreath 8s ease-in-out 3.1s infinite;
+  filter: drop-shadow(0 6px 18px rgba(198, 169, 107, 0.24));
+  animation: laurelBreath 8s ease-in-out 2.6s infinite;
 }
 
 .graduation-cap-wrap {
@@ -220,7 +290,7 @@
   width: 100%;
   height: 100%;
   z-index: 2;
-  animation: royalScaleReveal 1.6s var(--ease-royal) 0.35s both;
+  animation: royalScaleReveal 1.3s var(--ease-royal) 0.2s both;
 }
 
 .graduation-cap-canvas {
@@ -229,7 +299,6 @@
   display: block;
 }
 
-/* Subtle Diploma Ribbon Hairline under Stage */
 .graduation-cap-shadow {
   position: absolute;
   bottom: 12%;
@@ -254,7 +323,7 @@
 }
 
 .cap-fallback__svg {
-  width: min(290px, 72vw);
+  width: min(260px, 68vw);
   height: auto;
   filter: drop-shadow(0 20px 26px rgba(34, 30, 24, 0.22));
   animation: capFloatFallback 6s ease-in-out infinite;
@@ -268,56 +337,65 @@
 /* Typography Reveal */
 .front-page__eyebrow {
   font-family: var(--font-sans);
-  font-size: clamp(0.68rem, 1.4vw, 0.78rem);
+  font-size: clamp(0.65rem, 1.3vw, 0.76rem);
   font-weight: 500;
-  letter-spacing: 0.32em;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--gold-deep);
-  margin-bottom: 0.75rem;
-  animation: royalFadeUp 1.1s var(--ease-royal) 1.5s both;
+  margin-bottom: 0.5rem;
+  animation: royalFadeUp 0.9s var(--ease-royal) 0.55s both;
 }
 
 .front-page__heading {
   font-family: var(--font-display);
-  font-size: clamp(1.9rem, 4.8vw, 3.35rem);
+  font-size: clamp(1.65rem, 4.3vw, 2.95rem);
   font-weight: 500;
   letter-spacing: 0.08em;
-  line-height: 1.18;
+  line-height: 1.16;
   color: var(--text-primary);
-  margin-bottom: 0.9rem;
-  animation: royalFadeUp 1.2s var(--ease-royal) 1.85s both;
+  margin-bottom: 0.65rem;
+  animation: royalFadeUp 1s var(--ease-royal) 0.75s both;
 }
 
 .front-page__supporting {
   font-family: var(--font-serif);
-  font-size: clamp(1.08rem, 2.2vw, 1.38rem);
+  font-size: clamp(1.02rem, 2vw, 1.28rem);
   font-style: italic;
   color: var(--text-secondary);
-  max-width: 560px;
-  line-height: 1.5;
-  margin-bottom: 0.65rem;
-  animation: royalFadeUp 1.15s var(--ease-royal) 2.2s both;
+  max-width: 540px;
+  line-height: 1.45;
+  margin-bottom: 0.25rem;
+  animation: royalFadeUp 1s var(--ease-royal) 0.95s both;
 }
 
 .front-page__divider-wrap {
   width: 100%;
-  animation: royalFadeIn 1.1s var(--ease-royal) 2.55s both;
+  animation: royalFadeIn 0.9s var(--ease-royal) 1.1s both;
+}
+
+.front-page__divider-wrap .gold-divider {
+  margin: 0.95rem auto;
 }
 
 .front-page__ceremony {
   font-family: var(--font-display);
-  font-size: clamp(0.84rem, 1.7vw, 1.05rem);
+  font-size: clamp(0.78rem, 1.55vw, 0.98rem);
   font-weight: 500;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--text-primary);
-  margin-bottom: clamp(1.4rem, 3vh, 2.2rem);
-  animation: royalFadeUp 1.1s var(--ease-royal) 2.75s both;
+  margin-bottom: clamp(1.1rem, 2.6vh, 1.75rem);
+  animation: royalFadeUp 0.9s var(--ease-royal) 1.2s both;
 }
 
-/* Open Staff Invitation Button (immediately accessible!) */
+/* Open Staff Invitation Button — crisp, prominent, never clipped */
 .front-page__cta-wrap {
-  animation: royalFadeUp 0.9s var(--ease-royal) 0.55s both;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 12;
+  opacity: 1;
 }
 
 .open-invitation-btn {
@@ -325,39 +403,47 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.8rem;
-  padding: 1rem 2.25rem;
-  background: linear-gradient(180deg, #ffffff 0%, var(--bg-soft-ivory) 100%);
-  border: 1px solid var(--gold-metallic);
-  border-radius: 2px;
+  gap: 0.85rem;
+  min-width: 270px;
+  max-width: 92vw;
+  padding: 1rem 2.3rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(245, 240, 232, 0.94) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1.5px solid var(--gold-metallic);
+  border-radius: 3px;
   color: var(--text-primary);
   font-family: var(--font-sans);
   font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.24em;
+  font-weight: 600;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
+  line-height: 1.2;
+  text-align: center;
   cursor: pointer;
-  box-shadow: 0 8px 26px rgba(158, 129, 69, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+  animation: btnGlowPulse 4s ease-in-out infinite;
   transition:
     transform 0.35s var(--ease-royal),
     box-shadow 0.35s var(--ease-royal),
     border-color 0.35s ease,
     background-color 0.35s ease;
-  overflow: hidden;
+  flex-shrink: 0;
 }
 
 .open-invitation-btn::before {
   content: '';
   position: absolute;
   inset: 3px;
-  border: 1px solid rgba(216, 195, 154, 0.48);
+  border: 1px solid rgba(216, 195, 154, 0.6);
+  border-radius: 1px;
   pointer-events: none;
 }
 
 .open-invitation-btn:hover {
-  transform: translateY(-2px) scale(1.02);
+  transform: translateY(-2px) scale(1.025);
   border-color: var(--gold-deep);
-  box-shadow: 0 14px 36px rgba(198, 169, 107, 0.28), 0 0 22px rgba(216, 195, 154, 0.3);
+  background: #ffffff;
+  box-shadow: 0 16px 40px rgba(198, 169, 107, 0.34), 0 0 24px rgba(216, 195, 154, 0.32);
 }
 
 .open-invitation-btn:active {
@@ -365,6 +451,7 @@
 }
 
 .open-invitation-btn__arrow {
+  flex-shrink: 0;
   transition: transform 0.35s var(--ease-royal);
   color: var(--gold-deep);
 }
@@ -373,55 +460,128 @@
   transform: translateX(4px);
 }
 
-/* Bottom Tagline */
+/* Bottom Tagline — in normal flow so it NEVER overlaps the button */
 .front-page__tagline {
-  position: absolute;
-  bottom: clamp(22px, 3.6vw, 38px);
-  left: 50%;
-  transform: translateX(-50%);
-  width: 90%;
+  position: relative;
+  width: 100%;
   text-align: center;
   font-family: var(--font-serif);
-  font-size: 0.92rem;
+  font-size: clamp(0.82rem, 1.5vw, 0.94rem);
   font-style: italic;
   letter-spacing: 0.04em;
   color: var(--text-muted);
   z-index: 6;
-  animation: royalFadeIn 1.4s var(--ease-royal) 0.8s both;
+  padding: 0.35rem 1rem 0.25rem;
+  flex-shrink: 0;
 }
 
-/* Responsive Adjustments */
+/* -------------------------------------------------------------------------
+   Tablet & Mobile Portrait — Smart Background Framing & Button Sizing
+   ------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  /* Frame the 16:9 graduation image beautifully on portrait screens:
+     Show the full rolled diploma scroll & mortarboard across the lower portion,
+     smoothly faded upward into warm luminous ivory paper! */
+  .front-page__bg-image {
+    background-size: 135% auto;
+    background-position: right bottom;
+    opacity: 0.88;
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.65) 35%, rgba(0, 0, 0, 1) 70%);
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.65) 35%, rgba(0, 0, 0, 1) 70%);
+  }
+
+  .front-page__bg-veil {
+    background: linear-gradient(
+      180deg,
+      rgba(250, 249, 246, 0.82) 0%,
+      rgba(250, 249, 246, 0.56) 45%,
+      rgba(245, 240, 232, 0.26) 80%,
+      rgba(245, 240, 232, 0.38) 100%
+    );
+  }
+}
+
 @media (max-width: 640px) {
-  .front-page__top-bar {
-    top: 22px;
-    left: 20px;
-    right: 20px;
+  .front-page {
+    padding: 1rem 0.9rem 1rem;
   }
 
   .front-page__brand {
-    font-size: 0.66rem;
-    letter-spacing: 0.2em;
+    font-size: 0.64rem;
+    letter-spacing: 0.18em;
   }
 
   .front-page__skip {
-    padding: 0.4rem 0.8rem;
-    font-size: 0.65rem;
+    padding: 0.38rem 0.72rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+  }
+
+  .music-toggle {
+    padding: 0.38rem 0.68rem;
+    font-size: 0.62rem;
+  }
+
+  .music-toggle__label {
+    display: none;
   }
 
   .front-page__visual-stage {
-    height: 220px;
-    margin-bottom: 0.5rem;
+    height: clamp(175px, 26vh, 225px);
+    width: min(320px, 84vw);
+  }
+
+  .front-page__heading {
+    font-size: clamp(1.48rem, 6.2vw, 1.95rem);
+  }
+
+  .front-page__supporting {
+    font-size: 1.02rem;
+  }
+
+  .front-page__ceremony {
+    letter-spacing: 0.16em;
+    font-size: 0.76rem;
+    margin-bottom: 1.25rem;
   }
 
   .open-invitation-btn {
-    padding: 0.92rem 1.55rem;
-    font-size: 0.72rem;
-    letter-spacing: 0.18em;
     width: 100%;
     max-width: 310px;
+    min-width: 0;
+    padding: 0.96rem 1.35rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    gap: 0.6rem;
   }
 
   .front-page__tagline {
     font-size: 0.8rem;
+    padding-bottom: 0.3rem;
+  }
+}
+
+/* Short Desktop / Laptop Heights */
+@media (max-height: 700px) and (min-width: 641px) {
+  .front-page__visual-stage {
+    height: 185px;
+    margin-bottom: 0.25rem;
+  }
+
+  .front-page__heading {
+    font-size: clamp(1.55rem, 3.6vw, 2.35rem);
+    margin-bottom: 0.4rem;
+  }
+
+  .front-page__divider-wrap .gold-divider {
+    margin: 0.65rem auto;
+  }
+
+  .front-page__ceremony {
+    margin-bottom: 1rem;
+  }
+
+  .open-invitation-btn {
+    padding: 0.88rem 2rem;
   }
 }

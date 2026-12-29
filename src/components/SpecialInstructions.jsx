@@ -5,7 +5,7 @@ export default function SpecialInstructions({ instructions }) {
   if (!instructions || instructions.length === 0) return null;
 
   return (
-    <section className="inv-section" aria-labelledby="instructions-heading">
+    <section className="glass-card" aria-labelledby="instructions-heading">
       <div className="inv-section-header">
         <p className="inv-section-eyebrow">Event Guidance</p>
         <h3 id="instructions-heading" className="inv-section-title">

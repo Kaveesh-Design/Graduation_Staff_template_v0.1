@@ -7,7 +7,7 @@ export default function EventProgramme({ programme }) {
   if (!programme || programme.length === 0) return null;
 
   return (
-    <section className="inv-section" aria-labelledby="programme-heading">
+    <section className="glass-card" aria-labelledby="programme-heading">
       <div className="inv-section-header">
         <p className="inv-section-eyebrow">Official Schedule</p>
         <h3 id="programme-heading" className="inv-section-title">

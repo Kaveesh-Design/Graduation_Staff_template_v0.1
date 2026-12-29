@@ -2,10 +2,17 @@ import React, { Suspense, lazy } from 'react';
 import { ArrowRight } from 'lucide-react';
 import AcademicLaurel from './AcademicLaurel.jsx';
 import GoldenParticles from './GoldenParticles.jsx';
+import MusicToggleButton from './BackgroundMusic.jsx';
 
 const GraduationCap = lazy(() => import('./GraduationCap.jsx'));
 
-export default function StaffFrontPage({ data, onOpenInvitation, isLeaving }) {
+export default function StaffFrontPage({
+  data,
+  onOpenInvitation,
+  isLeaving,
+  isMusicPlaying,
+  onToggleMusic,
+}) {
   const { frontPage, assets, brand } = data;
 
   return (
@@ -31,17 +38,20 @@ export default function StaffFrontPage({ data, onOpenInvitation, isLeaving }) {
       {/* Fine Diplomatic Hairline Frame */}
       <div className="front-page__frame" aria-hidden="true" />
 
-      {/* Top Bar: Studio Brand & Skip Intro */}
+      {/* Top Bar: Studio Brand, Music Toggle & Skip Intro */}
       <header className="front-page__top-bar">
         <span className="front-page__brand">{brand.name}</span>
-        <button
-          type="button"
-          className="front-page__skip"
-          onClick={onOpenInvitation}
-          aria-label="Skip opening animation and open invitation"
-        >
-          {frontPage.skipText}
-        </button>
+        <div className="front-page__top-actions">
+          <MusicToggleButton isPlaying={isMusicPlaying} onToggle={onToggleMusic} />
+          <button
+            type="button"
+            className="front-page__skip"
+            onClick={onOpenInvitation}
+            aria-label="Skip opening animation and open invitation"
+          >
+            {frontPage.skipText}
+          </button>
+        </div>
       </header>
 
       {/* Main Centered Stage */}
@@ -77,7 +87,7 @@ export default function StaffFrontPage({ data, onOpenInvitation, isLeaving }) {
         </div>
         <p className="front-page__ceremony">{frontPage.ceremonyLabel}</p>
 
-        {/* Scene 05: Open Staff Invitation Button (immediately clickable) */}
+        {/* Scene 05: Open Staff Invitation Button (always visible & clickable) */}
         <div className="front-page__cta-wrap">
           <button
             type="button"
@@ -88,14 +98,14 @@ export default function StaffFrontPage({ data, onOpenInvitation, isLeaving }) {
             <ArrowRight
               className="open-invitation-btn__arrow"
               size={16}
-              strokeWidth={1.6}
+              strokeWidth={1.7}
               aria-hidden="true"
             />
           </button>
         </div>
       </main>
 
-      {/* Studio Tagline */}
+      {/* Studio Tagline (normal flex flow — never overlaps button) */}
       <footer className="front-page__tagline">{brand.tagline}</footer>
     </section>
   );

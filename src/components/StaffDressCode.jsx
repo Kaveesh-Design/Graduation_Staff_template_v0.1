@@ -12,7 +12,7 @@ export default function StaffDressCode({ dressCode }) {
   if (!dressCode) return null;
 
   return (
-    <section className="inv-section" aria-labelledby="dress-code-heading">
+    <section className="glass-card" aria-labelledby="dress-code-heading">
       <div className="inv-section-header">
         <p className="inv-section-eyebrow">Ceremonial Protocol</p>
         <h3 id="dress-code-heading" className="inv-section-title">

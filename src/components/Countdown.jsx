@@ -33,7 +33,7 @@ export default function Countdown({ graduationDate }) {
   }, [graduationDate]);
 
   return (
-    <section className="inv-section" aria-labelledby="countdown-heading">
+    <section className="glass-card" aria-labelledby="countdown-heading">
       <div className="inv-section-header">
         <p className="inv-section-eyebrow">Counting Down To</p>
         <h3 id="countdown-heading" className="inv-section-title">
@@ -41,42 +41,40 @@ export default function Countdown({ graduationDate }) {
         </h3>
       </div>
 
-      <div className="countdown-box">
-        {timeLeft.completed ? (
-          <div className="countdown-complete" role="status">
-            <p className="countdown-complete__title">
-              The University Convocation Ceremony Has Concluded
-            </p>
-            <p className="countdown-complete__text">
-              Thank you to all academic and university staff who honoured this occasion with their presence.
-            </p>
+      {timeLeft.completed ? (
+        <div className="countdown-complete" role="status">
+          <p className="countdown-complete__title">
+            The University Convocation Ceremony Has Concluded
+          </p>
+          <p className="countdown-complete__text">
+            Thank you to all academic and university staff who honoured this occasion with their presence.
+          </p>
+        </div>
+      ) : (
+        <div
+          className="countdown-grid"
+          role="timer"
+          aria-live="off"
+          aria-label={`${timeLeft.days} days, ${timeLeft.hours} hours, ${timeLeft.minutes} minutes, ${timeLeft.seconds} seconds remaining`}
+        >
+          <div className="countdown-unit">
+            <span className="countdown-unit__value">{pad(timeLeft.days)}</span>
+            <span className="countdown-unit__label">Days</span>
           </div>
-        ) : (
-          <div
-            className="countdown-grid"
-            role="timer"
-            aria-live="off"
-            aria-label={`${timeLeft.days} days, ${timeLeft.hours} hours, ${timeLeft.minutes} minutes, ${timeLeft.seconds} seconds remaining`}
-          >
-            <div className="countdown-unit">
-              <span className="countdown-unit__value">{pad(timeLeft.days)}</span>
-              <span className="countdown-unit__label">Days</span>
-            </div>
-            <div className="countdown-unit">
-              <span className="countdown-unit__value">{pad(timeLeft.hours)}</span>
-              <span className="countdown-unit__label">Hours</span>
-            </div>
-            <div className="countdown-unit">
-              <span className="countdown-unit__value">{pad(timeLeft.minutes)}</span>
-              <span className="countdown-unit__label">Minutes</span>
-            </div>
-            <div className="countdown-unit">
-              <span className="countdown-unit__value">{pad(timeLeft.seconds)}</span>
-              <span className="countdown-unit__label">Seconds</span>
-            </div>
+          <div className="countdown-unit">
+            <span className="countdown-unit__value">{pad(timeLeft.hours)}</span>
+            <span className="countdown-unit__label">Hours</span>
           </div>
-        )}
-      </div>
+          <div className="countdown-unit">
+            <span className="countdown-unit__value">{pad(timeLeft.minutes)}</span>
+            <span className="countdown-unit__label">Minutes</span>
+          </div>
+          <div className="countdown-unit">
+            <span className="countdown-unit__value">{pad(timeLeft.seconds)}</span>
+            <span className="countdown-unit__label">Seconds</span>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
